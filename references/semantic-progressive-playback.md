@@ -47,8 +47,8 @@ opening a PRIVATE COPY; no source file or previously open user document is edite
 Raster, placed, plugin and symbol items, hidden/locked items and undeclared fonts
 are rejected. Mesh compatibility is not certified by this adapter's SVG canary.
 
-The adapter saves a native AI cache, creates a separate target, places attribution
-first and materializes hidden native copies in final order. Progressive mode then
+The adapter saves a native AI cache, creates a separate target without added author
+attribution and materializes hidden native copies in final order. Progressive mode then
 shows eligible SVG primitives as contours and structural lines per semantic owner,
 restores final fill/stroke on the SAME object, reveals material/detail units, and
 shows all text-containing units last. The immutable cache stores final appearance
@@ -69,8 +69,8 @@ attempts to restore every pending temporary style; partial jobs are never accept
 The audit records stages and atomic units. This does not infer missing object anatomy.
 The ES3 helper has offline identity/rollback tests; actual Illustrator visual equality
 and save/reopen gates remain mandatory before this staging adapter is live-qualified.
-Technical batches do not become semantic groups. Optional frames include attribution;
-canonical comparison exports exclude ONLY that added attribution.
+Technical batches do not become semantic groups. Automatic author attribution is
+disabled in optional frames and canonical comparison exports.
 
 Required transfer checks: actual native type counts, path anchors/control handles,
 live text contents and per-character font/size/baseline, exact decoded RGBA between

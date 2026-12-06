@@ -74,6 +74,10 @@
     document.exportFile(file(path), ExportType.PNG24, options);
   }
   function finalizeAttribution(target) {
+    if (config.attribution_enabled !== true) {
+      target.saveAs(file(config.output_ai), new IllustratorSaveOptions());
+      return;
+    }
     var attribution = findGroup(target, config.attribution_group_name);
     if (!attribution) fail("HYBRID_ATTRIBUTION_MISSING:" + config.attribution_group_name);
     var count = 0;

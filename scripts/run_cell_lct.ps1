@@ -31,7 +31,7 @@ param(
     [ValidateRange(1, 50)]
     [int]$InSessionRetryLimit = 12,
     [string]$TargetDocumentName = '',
-    [switch]$SkipAttribution,
+    [switch]$SkipAttribution = $true,
     [switch]$PreserveOneToOne,
     [switch]$DryRun,
     [switch]$QuietExistingGroups
@@ -476,8 +476,7 @@ try {
         if ($matchingDocumentCount -ne 1) { throw "TARGET_DOCUMENT_IDENTITY_ERROR|Expected exactly one open document named $TargetDocumentName." }
         $targetDocumentName = $matchingDocumentName
     }
-    # The requested live attribution is the first visible object for every
-    # drawing job. The runtime call is idempotent, so resume never duplicates it.
+    # Local user preference: author attribution is disabled by default.
     if ($null -eq $state.placement_transform) {
         $state.placement_transform = Resolve-PlacementTransform $illustrator $targetDocumentName
         Save-State $state

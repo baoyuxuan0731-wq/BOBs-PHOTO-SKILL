@@ -16,6 +16,6 @@ Every body object must declare:
 
 The fidelity base is traced first without text. The transparent flat overlay is vectorized without a background rectangle, then live text is merged. The target document name is locked before either stage, must be unique among open documents, and is passed explicitly to each stage.
 
-Both stages must resolve the same scale and origin within 0.001 points. Combined QA copies only the two job roots—excluding attribution—into a disposable canonical-size document, normalizes them back to canonical coordinates, exports PNG, closes it, and restores the target document. Exactly one attribution remains in the target.
+Both stages must resolve the same scale and origin within 0.001 points. Combined QA copies only the two job roots—excluding attribution—into a disposable canonical-size document, normalizes them back to canonical coordinates, exports PNG, closes it, and restores the target document. Automatic author attribution is disabled; no attribution object is required in the target.
 
 Any missing mask, ambiguous document identity, unsafe paint order, transform mismatch, raster contamination, or canonical QA failure stops the job. Do not silently switch to mixed execution. Without `-EnableHybrid`, retain the recorded global fidelity fallback.

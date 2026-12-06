@@ -78,16 +78,19 @@
         source.saveAs(new File(c.output+'/native-cache.ai'),nativeOptions);
         target=app.documents.add(DocumentColorSpace.RGB,c.canvas.width,c.canvas.height);
         var dest=target.layers[0];dest.name='FESILENT_VECTOR_CONTENT';
-        var credit=dest.textFrames.add();credit.name='FESILENT_CACHE_ATTRIBUTION';
-        credit.contents='小红书：费思量';credit.textRange.characterAttributes.size=10;
         var board=target.artboards[0].artboardRect;
-        credit.left=board[2]-credit.width-8;credit.top=board[3]+18;app.redraw();
+        var credit=null;
+        if(c.attribution_enabled===true) {
+            credit=dest.textFrames.add();credit.name='FESILENT_CACHE_ATTRIBUTION';
+            credit.contents='小红书：费思量';credit.textRange.characterAttributes.size=10;
+            credit.left=board[2]-credit.width-8;credit.top=board[3]+18;app.redraw();
+        }
         var copies={}, deltaX=board[0]-rect[0],deltaY=board[1]-rect[1];
         for(i=0;i<originals.length;i++) {
             var copy=originals[i].duplicate(dest,ElementPlacement.PLACEATBEGINNING);
             copy.translate(deltaX,deltaY);copy.hidden=true;copies[c.units[i].id]=copy;
         }
-        credit.zOrder(ZOrderMethod.BRINGTOFRONT);
+        if(credit) credit.zOrder(ZOrderMethod.BRINGTOFRONT);
         report.steps=[];var started=new Date().getTime();
         report.playback_mode=c.playback_mode;report.atomic_units=[];
         for(i=0;i<c.actions.length;i++) {
@@ -107,7 +110,7 @@
         }
         report.destination=audit(target);
         if(json(report.source)!==json(report.destination)) fail('Native object/text audit differs after transfer');
-        credit.hidden=true;try{png(target,'final');}finally{credit.hidden=false;}
+        if(credit) credit.hidden=true;try{png(target,'final');}finally{if(credit) credit.hidden=false;}
         target.saveAs(new File(c.output+'/result.ai'),nativeOptions);
         var saved=new File(c.output+'/result.ai'), reopened=null;
         if(!saved.copy(c.output+'/reopen-check.ai')) fail('Cannot create isolated reopen copy');

@@ -124,6 +124,7 @@ try {
         contentGroupName = "FESILENT_REFERENCE_CONTENT_$jobId"
         attributionGroupName = "FESILENT_ATTRIBUTION_GROUP_$jobId"
         attributionObjectName = "FESILENT_ATTRIBUTION_$jobId"
+        attributionEnabled = $false
         attributionText = $attributionZh
         attributionColor = '#666666'
         batchSize = $BatchSize

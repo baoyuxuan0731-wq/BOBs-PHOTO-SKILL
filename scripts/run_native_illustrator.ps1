@@ -135,7 +135,7 @@ try {
         jobId = $jobId; targetDocumentName = $resolvedTargetName; rootName = $rootName
         scenePath = ($scenePath -replace '\\', '/'); planPath = ($planPath -replace '\\', '/')
         textManifestPath = ($textManifestPath -replace '\\', '/'); auditReportPath = ($auditReportPath -replace '\\', '/')
-        transform = $transform; attribution = $attribution; canvas = [ordered]@{ width = $canvasWidth; height = $canvasHeight }
+        transform = $transform; attributionEnabled = $false; attribution = $attribution; canvas = [ordered]@{ width = $canvasWidth; height = $canvasHeight }
     }
     foreach ($action in @($planDocument.actions)) {
         $actionId = [string]$action.id

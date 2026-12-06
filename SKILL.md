@@ -5,7 +5,7 @@ description: Create, reconstruct, and append editable scientific vector figures 
 
 # fesilent科研skill
 
-Reconstruct scientific figures locally in Adobe Illustrator. Automatically prepare a visible application and safe target document as described below. Choose the rendering mode before cleanup or tracing:
+Reconstruct scientific figures locally in Adobe Illustrator. After the user selects a mode, automatically prepare a visible application and safe target document as described below. Choose the rendering mode before cleanup or tracing:
 
 - `flat-science`: solid-fill scientific diagrams and line art using the JSON geometry cache.
 - `native-illustrator`: references that should be rebuilt like an illustrator would draw them—semantic silhouettes, structural lines, layered fills, gradients, shadows, highlights, and details—using native Illustrator paths rather than traced color fragments.
@@ -14,6 +14,23 @@ Reconstruct scientific figures locally in Adobe Illustrator. Automatically prepa
 - `hybrid-overlay`: opt-in execution for a verified fidelity base followed by flat/native overlays and live text; select it only through `auto -EnableHybrid` after its mask, paint-order, and transform gates pass.
 
 Read [references/workflow.md](references/workflow.md), [references/workflow-spec.md](references/workflow-spec.md), [references/illustrator-runtime.md](references/illustrator-runtime.md), and [references/orchestration.md](references/orchestration.md) before execution. Read [references/native-illustrator.md](references/native-illustrator.md) before producing or playing semantic Bezier paths. Read [references/hybrid-routing.md](references/hybrid-routing.md) only for mixed execution. For editable object recognition, also read [references/semantic-scene.md](references/semantic-scene.md). Read [references/text-manifest.md](references/text-manifest.md) when creating or validating text, and [references/qa-baselines.md](references/qa-baselines.md) before choosing thresholds.
+
+## Ask for a numbered mode before drawing
+
+For every new drawing or reconstruction task handled by this skill, ask the user to choose a mode BEFORE launching Illustrator, tracing, generating job artwork, or starting playback. Use this fixed numbering and a short explanation:
+
+这次想用哪种绘图模式？回复编号即可：
+1. `auto`：自动判断适合的处理路线。
+2. `flat-science`：纯色示意图、图标和线稿矢量化。
+3. `native-illustrator`：按轮廓和结构重绘，方便按对象编辑。
+4. `reference-fidelity`：高保真描摹，优先保留原图外观与细节。
+5. `hybrid-overlay`：高保真底层加可编辑矢量前景和文字。
+
+Wait for the user's answer; do not silently choose `auto` or start another mode. Read-only inspection may continue while waiting. A mode name explicitly supplied in the drawing request, or a number replying to this menu, already counts as the choice: proceed without asking again. Follow-up edits to the same drawing retain its chosen mode unless the user changes it. A new drawing task gets a new choice.
+
+The fixed mapping is 1=`auto`, 2=`flat-science`, 3=`native-illustrator`, 4=`reference-fidelity`, 5=`hybrid-overlay`. For 5, use `-Mode auto -EnableHybrid` and enforce the mixed-renderer gates; if they cannot be met, explain the limitation and let the user choose an alternative instead of silently switching modes.
+
+This mode-selection dialogue and explanations happen before drawing and are exempt from the drawing-stage response wording below. Preserve the local preference that automatic author attribution stays disabled.
 
 ## Public-response contract
 
@@ -26,7 +43,7 @@ Read [references/workflow.md](references/workflow.md), [references/workflow-spec
 ## Runtime and privacy
 
 - Require Windows 10/11 x64, PowerShell 5.1+, Python 3.11–3.14, and Illustrator 2026 / `Illustrator.Application.30`; Illustrator 2023 / `Illustrator.Application.27` is the validated flat-mode fallback.
-- For an Illustrator drawing request, automatically launch the installed Illustrator when it is not running; do not ask the user to open it. Launch it visibly because the drawing process is intended to be observable. Resolve the installed executable rather than assuming a machine-specific path. If already running, reuse that instance; never force restart or terminate it.
+- After mode selection for an Illustrator drawing request, automatically launch the installed Illustrator when it is not running; do not ask the user to open it. Launch it visibly because the drawing process is intended to be observable. Resolve the installed executable rather than assuming a machine-specific path. If already running, reuse that instance; never force restart or terminate it.
 - Use an explicitly selected target document. Otherwise create a separate RGB document at the canonical source dimensions for a reconstruction test, or when there is no document. Never replace, close, or overwrite existing documents or unsaved work. Bring the job document into view without moving or resizing the application window.
 - Wait for readiness in bounded checks (up to 120 seconds, with progress updates); retry attachment, not application launch. If startup fails or licensing, recovery, or another modal requires user action, report the concrete blocker without dismissing it or requesting that the user routinely open Illustrator.
 - Run `scripts/doctor-local.ps1 -RequireIllustratorOpen`; add `-RequireReferenceFidelity` for a fidelity job.
@@ -54,9 +71,9 @@ For a marginless new canvas sized exactly `width*s` by `height*s`, use `-MaxWidt
 
 Canonical image dimensions, source hashes and geometry remain immutable. Use the renderer's placement transform for enlarged delivery, not a resized reference or rewritten canonical scene. Independently export QA back at exact canonical dimensions using the inverse placement transform. This preserves reference comparison while producing a readable enlarged deliverable; when `s != 1`, do not use a flag that forces one-point-per-pixel target placement.
 
-Run `route_mode.py` with `auto` unless the user explicitly selects a mode. Use local color cardinality, gradient prevalence, local variance, texture, and alpha evidence. Do not apply flat-style constraints in `reference-fidelity`.
+Run `route_mode.py` with the mode selected through the numbered dialogue. Use `auto` only after the user chooses 1 or explicitly requests `auto` (or as the documented entrypoint for choice 5). Use local color cardinality, gradient prevalence, local variance, texture, and alpha evidence. Do not apply flat-style constraints in `reference-fidelity`.
 
-An explicit request to draw like a human (outline, structural lines, then fill) selects `native-illustrator`, even if the reference has rich color. The appearance classifier does not detect semantic intent. Do not silently route that request back to whole-image color tracing. State whether the target is faithful reconstruction or refined redraw; neither mode name nor smooth paths prove 1:1 similarity.
+For a request to draw like a human (outline, structural lines, then fill), recommend choice 3 in the mode dialogue. Once the user selects `native-illustrator`, use it even if the reference has rich color. The appearance classifier does not detect semantic intent. Do not silently route that request back to whole-image color tracing. State whether the target is faithful reconstruction or refined redraw; neither mode name nor smooth paths prove 1:1 similarity.
 
 Always build `channel-plan.json` after global routing. A unanimous non-text plan may refine `auto`. If flat and fidelity channels coexist, use global fidelity by default. Enable `hybrid-overlay` only when explicitly requested and when every body object has an explicit renderer, numeric paint order, and exact mask or approved bbox mask; all flat/native objects must paint above all fidelity objects.
 
@@ -129,7 +146,7 @@ Only physically group appearance-atomic nodes that are consecutive in paint orde
 ## Illustrator behavior
 
 - Preserve existing artwork. Never delete, hide, replace, rename, move, or cover prior objects.
-- Before the first content object, create live text `小红书：费思量` at the active artboard's bottom-right. Keep it above this job and reuse its stable name on resume so it appears exactly once.
+- Local user preference: automatic author attribution is disabled in all modes. Do not add author signatures or promotional text, or enable attribution flags, unless the user explicitly requests it. Preserve existing user artwork.
 - Maintain source/native paint order; never reorder objects by area.
 - Keep one Illustrator connection per renderer stage and lock every stage to the same unique target-document identity. Ordinary flat or fidelity jobs use one stage; hybrid jobs must compare the independently resolved transforms before combined QA.
 - Save the final `.ai` only after all batches complete.
@@ -174,10 +191,10 @@ Do not report success until:
 - native-illustrator jobs contain only final semantic paths in `illustrator-scene.json`, leave no transient draft objects, preserve the independent paint order, and pass the native `PathItem`/`CompoundPathItem` audit;
 - all text, fonts, glyphs, runs, coordinates, and paint order validate;
 - the text-knockout report identifies the cleaned canonical trace input, and the live-text report proves one manifest entry equals one matching `TextFrame` with no duplicate or unmanaged normal text;
-- `小红书：费思量` was the first visible job object, remains editable, and occurs once;
+- no automatic author attribution or promotional text was added;
 - existing target artwork is unchanged;
 - the final AI is saved and a temporary canonical-size QA document/board was exported independently;
-- hybrid jobs prove exact offline recomposition, overlay-only paint order, identical renderer transforms, one attribution, and combined-root canonical QA;
+- hybrid jobs prove exact offline recomposition, overlay-only paint order, identical renderer transforms, no added author attribution, and combined-root canonical QA;
 - semantic assignment has 100% coverage and unique non-shared ownership; physical grouping preserves the canonical render;
 - an automatic hide test in a disposable native-cache document proves that a representative semantic object changes only its declared mask/bbox region;
 - dimensions match exactly and the calibrated grayscale/RGB SSIM, edge recall/precision/F1, CIEDE2000, regional, and optional LPIPS gates pass;

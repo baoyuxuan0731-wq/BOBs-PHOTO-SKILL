@@ -1,8 +1,8 @@
-科研绘图不再是高高在上。
-
-# fesilent科研skill
+# BOBs-PHOTO-SKILL
 
 一个面向 Adobe Illustrator 的本地科研绘图 Skill。它可以把参考图片重绘为可编辑的矢量图，在保留文字可编辑性的同时，提供高保真追踪、语义对象分组和 Canonical Canvas 自动验收。
+
+本仓库是 [费思量的 fesilent-science-skill](https://github.com/id399-dzx/fesilent-science-skill) 的 GitHub Fork。保留原技能的绘图脚本、示例和教程。BOBs 版增加了绘图前选择模式的 1–5 菜单，默认关闭自动署名，继续使用 `$fesilent-science-skill` 调用。
 
 ## 主要能力
 
@@ -51,7 +51,7 @@
 将仓库克隆到 Codex 的 Skills 目录：
 
 ```powershell
-git clone https://github.com/id399-dzx/fesilent-science-skill.git "$env:USERPROFILE\.codex\skills\fesilent-science-skill"
+git clone https://github.com/baoyuxuan0731-wq/BOBs-PHOTO-SKILL.git "$env:USERPROFILE\.codex\skills\fesilent-science-skill"
 ```
 
 ### 方法二：下载 ZIP
@@ -92,22 +92,23 @@ powershell -ExecutionPolicy Bypass -File .\scripts\doctor-local.ps1 -RequireIllu
 调用 fesilent科研skill 绘制这张图
 ```
 
-4. 绘制过程中保持 Illustrator 和目标文档打开。
-5. 完成后检查生成的 `.ai`、预览图、语义场景文件和 QA 报告。
+4. 新绘图任务开始前，先按下表的固定编号选择模式；回复 1–5 即可。若已明确指定模式，直接按该模式执行。
+5. 绘制过程中保持 Illustrator 和目标文档打开。
+6. 完成后检查生成的 `.ai`、预览图、语义场景文件和 QA 报告。同一张图的后续修改沿用已选模式，除非另行指定。
 
-每次绘制开始时，Skill 会先在右下角创建可编辑文字 `小红书：费思量`，再绘制正文内容。
+本地用户配置已关闭所有模式的自动作者署名；绘图不会新增作者署名或推广文字。
 
 ## 五种绘制模式
 
-| 模式 | 适用内容 | 处理方式 |
-| --- | --- | --- |
-| `auto` | 不确定参考图类型时 | 自动检测颜色、渐变、纹理、透明度和细线；不确定时优先高保真模式 |
-| `flat-science` | 扁平科研图、纯色图标、规则线稿 | 本地矢量化并生成 JSON geometry cache |
-| `native-illustrator` | 动物、细胞、组织、器官和机制图，需要对象级编辑 | 语义轮廓与结构线 → Illustrator 贝塞尔路径 → 分层填色、渐变、阴影、高光和安全分组 |
-| `reference-fidelity` | 水彩、渐变、半透明、纹理、密集颗粒 | Illustrator 高保真 Image Trace、Expand 和原生 `.ai` 缓存 |
-| `hybrid-overlay` | 纹理背景之上叠加规则矢量与文字 | 显式 `-EnableHybrid`，互斥遮罩、双引擎同坐标合成和联合 QA |
+| 编号 | 模式 | 适用内容 | 处理方式 |
+| --- | --- | --- | --- |
+| 1 | `auto` | 不确定参考图类型时 | 自动检测颜色、渐变、纹理、透明度和细线；不确定时优先高保真模式 |
+| 2 | `flat-science` | 扁平科研图、纯色图标、规则线稿 | 本地矢量化并生成 JSON geometry cache |
+| 3 | `native-illustrator` | 动物、细胞、组织、器官和机制图，需要对象级编辑 | 语义轮廓与结构线 → Illustrator 贝塞尔路径 → 分层填色、渐变、阴影、高光和安全分组 |
+| 4 | `reference-fidelity` | 水彩、渐变、半透明、纹理、密集颗粒 | Illustrator 高保真 Image Trace、Expand 和原生 `.ai` 缓存 |
+| 5 | `hybrid-overlay` | 纹理背景之上叠加规则矢量与文字 | 显式 `-EnableHybrid`，互斥遮罩、双引擎同坐标合成和联合 QA |
 
-一般使用 `auto` 即可。复刻水彩、半透明或复杂科研插图时，也可以明确要求：
+每个新绘图任务先询问上述固定编号并等待选择，不再默认自行选择 `auto`。同一任务已指定模式时不重复询问。复刻水彩、半透明或复杂科研插图时，也可以明确要求：
 
 ```text
 调用 fesilent科研skill，以 reference-fidelity 模式重绘这张参考图。

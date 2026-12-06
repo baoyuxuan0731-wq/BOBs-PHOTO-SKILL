@@ -397,6 +397,7 @@
     return created;
   }
   function drawAttribution(targetDocument, layer, targetRoot) {
+    if (config.attributionEnabled !== true) return;
     var group = findNamed(targetRoot.groupItems, config.attributionGroupName);
     if (!group) group = findNamed(targetDocument.groupItems, config.attributionGroupName);
     if (!group) {

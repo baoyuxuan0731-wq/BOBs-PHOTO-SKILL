@@ -480,7 +480,7 @@ def compile_document(producer: dict[str, Any], producer_path: Path, text_manifes
         "transient_objects": transients,
         "actions": actions,
         "contracts": {
-            "attribution_before_content": "小红书：费思量",
+            "attribution_before_content": None,
             "one_illustrator_connection": True,
             "resume_by_action_id": True,
             "canonical_qa_required": True,

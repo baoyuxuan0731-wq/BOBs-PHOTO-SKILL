@@ -346,6 +346,7 @@
   }
 
   function drawAttribution() {
+    if (config.requireAttribution !== true) return "OK|created=0|skipped=1|attribution=disabled";
     var targetDocument = findDocument(config.targetDocumentName);
     var targetLayer = findTargetLayer(targetDocument);
     var rootGroup = ensureRootGroup(targetDocument, targetLayer, config.rootGroupName);

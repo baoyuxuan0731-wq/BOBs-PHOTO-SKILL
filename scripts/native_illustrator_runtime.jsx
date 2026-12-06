@@ -338,6 +338,7 @@
     fail("Playback action is missing: " + actionId);
   }
   function ensureAttribution(document, root) {
+    if (config.attributionEnabled !== true) return null;
     var groupName = "FESILENT_ATTRIBUTION_" + safeName(config.jobId), group = findNamedGroup(root, groupName);
     if (group !== null) return group;
     group = root.groupItems.add(); group.name = groupName;
@@ -498,7 +499,7 @@
         if (allItems[index].typename === 'RasterItem' || allItems[index].typename === 'PlacedItem' || allItems[index].typename === 'PluginItem') rasterCount += 1;
       } catch (ignoredAuditItem) {}
     }
-    var report = {schema_version: "1.0", status: missing.length || hidden.length || missingText.length || rasterCount || transientCount || attributionCount !== 1 ? "FAIL" : "PASS", scene_id: scene.scene_id, expected_paths: scene.objects.length, missing_paths: missing, hidden_paths: hidden, expected_text_frames: (manifest.text_elements || []).length, missing_text_frames: missingText, unexpected_raster_nodes: rasterCount, remaining_transient_objects: transientCount, attribution_count: attributionCount, powerpoint_runtime: false};
+    var report = {schema_version: "1.0", status: missing.length || hidden.length || missingText.length || rasterCount || transientCount || attributionCount !== (config.attributionEnabled === true ? 1 : 0) ? "FAIL" : "PASS", scene_id: scene.scene_id, expected_paths: scene.objects.length, missing_paths: missing, hidden_paths: hidden, expected_text_frames: (manifest.text_elements || []).length, missing_text_frames: missingText, unexpected_raster_nodes: rasterCount, remaining_transient_objects: transientCount, attribution_count: attributionCount, powerpoint_runtime: false};
     report.geometry_errors = geometryErrors;
     if (geometryErrors.length) report.status = 'FAIL';
     if (config.auditReportPath) writeText(config.auditReportPath, jsonStringify(report));

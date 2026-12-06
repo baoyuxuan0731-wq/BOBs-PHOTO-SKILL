@@ -158,7 +158,7 @@ optional transient draft guides
 → native audit
 ```
 
-The renderer maps canonical coordinates to Illustrator anchors and cubic control handles, freezes the target artboard transform on the first action, resumes by stable action ID, writes only under its named job group, and uses one Illustrator COM connection. It creates `小红书：费思量` before visible content.
+The renderer maps canonical coordinates to Illustrator anchors and cubic control handles, freezes the target artboard transform on the first action, resumes by stable action ID, writes only under its named job group, and uses one Illustrator COM connection. Automatic author attribution is disabled by local user preference.
 
 For the semantic scheduler, strict preflight, playback-plan/text hash binding and
 existing SVG/AI cache adapter, read [semantic-progressive-playback.md](semantic-progressive-playback.md).

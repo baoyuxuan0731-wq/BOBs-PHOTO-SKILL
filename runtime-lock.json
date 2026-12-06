@@ -53,7 +53,8 @@
     "routingProfile": "profiles/routing.json",
     "qaMetrics": ["SSIM-gray", "SSIM-RGB", "edge-recall", "edge-precision", "edge-F1", "CIEDE2000", "LPIPS-optional", "semantic-regions"],
     "semanticContracts": ["coverage=1.0", "unique-non-shared-membership", "paint-order-independent-from-batches", "canonical-grouping-gate", "edit-locality-QA"],
-    "firstVisibleAttribution": "小红书：费思量"
+    "authorAttributionEnabled": false,
+    "firstVisibleAttribution": ""
   },
   "credentials": {
     "required": false
